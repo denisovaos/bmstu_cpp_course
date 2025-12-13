@@ -33,10 +33,11 @@ class stack
 			new (&new_data[i]) T(std::move(data_[i]));
 			data_[i].~T();
 		}
-		new (&new_data[size_]) T(std::forward<Args>(args)...);
 
 		operator delete(data_);
 		data_ = new_data;
+		new (&new_data[size_]) T(std::forward<Args>(args)...);
+
 		size_ += 1;
 	}
 
@@ -46,7 +47,7 @@ class stack
 	{
 		if (data_ != nullptr)
 		{
-			for (size_t i = 0; i < size_; ++i)
+			for (size_t i = size_; i > -1; --i)
 			{
 				data_[i].~T();
 			}
