@@ -376,3 +376,12 @@ TEST(SSOStringTest, SSOCapacity)
 	ASSERT_FALSE(long_str.is_using_sso());
 	ASSERT_GE(long_str.capacity(), long_str.size());
 }
+
+TEST(SSOStringTest, SimpleConcat)
+{
+	bmstu::string str1("Hello");
+	bmstu::string str2(" Cruel");
+	bmstu::string str3(" C++ World");
+	str1.concatenate(str2).concatenate(str3);
+	ASSERT_STREQ(str1.c_str(), "Hello Cruel C++ World");
+}

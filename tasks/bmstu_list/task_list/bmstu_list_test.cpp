@@ -536,3 +536,21 @@ TEST(BidirectLinkedListTests, from_vector)
 										"string7"s, "end_string"s}),
 			  my_vec);
 }
+
+TEST(BidirectLinkedListTests, ConcatOp)
+{
+	bmstu::list<int> a{1, 2, 3, 4, 5};
+	bmstu::list<int> b{6, 7, 8, 9, 10};
+	bmstu::list<int> c{11};
+	a.concat(b).concat(c);
+	ASSERT_EQ(b.size(), 0) << "OK[1]";
+	ASSERT_EQ(c.size(), 0);
+	ASSERT_EQ(*(a.begin()), 1);
+	ASSERT_EQ(*(a.begin() + 5), 6);
+	ASSERT_EQ(*(a.end() - 1), 11);
+	ASSERT_EQ(a.size(), 11) << "OK";
+	for (const auto& item : a)
+	{
+		std::cout << item << std::endl;
+	}
+}
